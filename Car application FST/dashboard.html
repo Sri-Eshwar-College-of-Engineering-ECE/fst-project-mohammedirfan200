@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard">
+
+<div class="header">
+  <h2 class="logo">🚗 CarNova</h2>
+  <button class="btn" onclick="openModal()">+ Add Car</button>
+</div>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search..." onkeyup="displayCars()">
+
+  <select id="brandFilter" onchange="displayCars()">
+    <option value="">All Brands</option>
+    <option>Porsche</option>
+    <option>Ferrari</option>
+    <option>Lamborghini</option>
+    <option>BMW</option>
+  </select>
+</div>
+
+<h2>Available Cars</h2>
+<div id="carGrid" class="car-grid"></div>
+
+<!-- ADD / EDIT MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content colorful">
+    <h3 id="modalTitle">Add New Car</h3>
+
+    <input id="name" placeholder="Car Name"><br><br>
+    <input id="brand" placeholder="Brand"><br><br>
+    <input id="year" placeholder="Year"><br><br>
+    <input id="price" placeholder="Price"><br><br>
+    <input id="hp" placeholder="HP"><br><br>
+    <input id="image" placeholder="Image URL"><br><br>
+
+    <button id="saveBtn" onclick="saveCar()">Add Car</button>
+    <button onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- DETAILS MODAL -->
+<div id="detailModal" class="modal">
+  <div class="modal-content colorful" id="detailContent"></div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
